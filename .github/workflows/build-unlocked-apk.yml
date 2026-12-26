@@ -1,14 +1,18 @@
-name: Build Unlocked LLM Hub APK
+name: Build Unlocked SOMALOS APK
 
 on:
+  push:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source code
+      - name: Checkout source code and submodules
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -16,21 +20,26 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
+      - name: Setup Android SDK, NDK 29, and CMake 3.31.6
         uses: android-actions/setup-android@v3
+        with:
+          packages: >
+            platforms;android-37
+            build-tools;37.0.0
+            ndk;29.0.13113456
+            cmake;3.31.6
 
       - name: Add DEBUG_PREMIUM flag
-        run: echo "DEBUG_PREMIUM=true" >> android/local.properties
+        run: echo "DEBUG_PREMIUM=true" >> local.properties
 
       - name: Grant execute permission for gradlew
-        run: chmod +x android/gradlew
+        run: chmod +x gradlew
 
       - name: Build Debug APK
-        working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK artifact
+      - name: Upload SOMALOS APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LLM-Hub-Unlocked-Debug
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: SOMALOS-Unlocked-Debug
+          path: app/build/outputs/apk/debug/*.apk
