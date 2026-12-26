@@ -30,16 +30,17 @@ jobs:
             cmake;3.31.6
 
       - name: Add DEBUG_PREMIUM flag
-        run: echo "DEBUG_PREMIUM=true" >> local.properties
+        run: echo "DEBUG_PREMIUM=true" >> android/local.properties
 
       - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+        run: chmod +x android/gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
+        working-directory: android
 
       - name: Upload SOMALOS APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: SOMALOS-Unlocked-Debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
