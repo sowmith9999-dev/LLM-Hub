@@ -20,12 +20,12 @@ plugins {
 }
 
 android {
-    namespace = "com.llmhub.llmhub"
+    namespace = "com.sowmith.somalos"
     compileSdk = 37
     ndkVersion = "29.0.13113456"
 
     defaultConfig {
-        applicationId = "app.llmhub"
+    applicationId = "com.sowmith.somalos"
         minSdk = 27
         targetSdk = 37
         versionCode = 207
