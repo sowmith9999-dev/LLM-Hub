@@ -22,14 +22,14 @@ plugins {
 android {
     // Keep original namespace so Kotlin R and BuildConfig references compile cleanly
     namespace = "com.llmhub.llmhub"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "29.0.13113456"
 
     defaultConfig {
         // Custom package ID for SOMALOS
         applicationId = "com.sowmith.somalos"
         minSdk = 27
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 207
         versionName = "1.7.0"
 

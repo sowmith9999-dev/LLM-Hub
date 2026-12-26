@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.llmhub.sdcpp"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "29.0.13113456"
 
     defaultConfig {
