@@ -20,21 +20,22 @@ plugins {
 }
 
 android {
-    namespace = "com.sowmith.somalos"
+    // Keep original namespace so Kotlin R and BuildConfig references compile cleanly
+    namespace = "com.llmhub.llmhub"
     compileSdk = 37
     ndkVersion = "29.0.13113456"
 
     defaultConfig {
-    applicationId = "com.sowmith.somalos"
+        // Custom package ID for SOMALOS
+        applicationId = "com.sowmith.somalos"
         minSdk = 27
         targetSdk = 37
         versionCode = 207
         versionName = "1.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        val debugPremium: Boolean = localProperties.getProperty("DEBUG_PREMIUM", "false").toBoolean()
-        buildConfigField("Boolean", "DEBUG_PREMIUM", "$debugPremium")
-
+        // Force DEBUG_PREMIUM to true for local builds
+        buildConfigField("Boolean", "DEBUG_PREMIUM", "true")
 
         // Enable 16KB page size support for Android 15+ compatibility
         // Required for Google Play Store submission starting Nov 1st, 2025
@@ -238,7 +239,7 @@ for search_dir in sys.argv[1:]:
             if name.endswith('.so'):
                 path = os.path.join(root, name)
                 n = patch_elf_pt_load_alignment(path)
-                if n > 0:
+                   if n > 0:
                     print(f'Patched {n} PT_LOAD segment(s): {name}')
                     total += n
 print(f'Total: {total} segment(s) patched for 16KB alignment')
